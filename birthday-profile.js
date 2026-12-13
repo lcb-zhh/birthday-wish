@@ -17,8 +17,9 @@ export function createBirthdayProfile(nameValue, birthdayValue, today = shanghai
   if(year>today.year||year===today.year&&(month>today.month||month===today.month&&day>today.day))throw new Error('出生日期还在未来，请再检查一下。');
   const before=today.month<month||today.month===month&&today.day<day;
   const passed=today.month>month||today.month===month&&today.day>day;
+  const currentAge=today.year-year-(before?1:0);
+  const birthdayAge=currentAge;
   const celebrationYear=today.year+(passed?1:0);
-  const birthdayAge=celebrationYear-year,currentAge=today.year-year-(before?1:0);
   return Object.freeze({name,birthdayAge,currentAge,celebrationYear,birthdayLabel:`${match[2]}.${match[3]}`});
 }
 export function setRecipient(profile){recipient=profile;}
